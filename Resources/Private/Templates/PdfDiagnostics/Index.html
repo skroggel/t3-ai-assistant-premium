@@ -2,8 +2,27 @@
     <f:render partial="Backend/Module/Header" arguments="{_all}" />
     <f:render partial="Backend/Module/Navigation" arguments="{_all}" />
 
+    <div data-premium-panel="license">
     <div class="aiassistant-config__card">
-        <h2><f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:inspect.title" /></h2>
+        <h2 class="aiassistant-config__subtitle"><f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:license.title" /></h2>
+        <p class="aiassistant-config__intro"><f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:license.description" /></p>
+        <div class="aiassistant-config__notice aiassistant-config__notice--{licenseStatusType}">
+            <strong><f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:license.status" />:</strong>
+            {licenseStatus}
+        </div>
+        <p class="aiassistant-config__hint">
+            <strong><f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:license.lastSuccessfulCheck" />:</strong>
+            <f:if condition="{licenseLastSuccessfulCheck}">
+                <f:then><f:format.date format="Y-m-d H:i:s T">{licenseLastSuccessfulCheck}</f:format.date></f:then>
+                <f:else><f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:license.notAvailable" /></f:else>
+            </f:if>
+        </p>
+    </div>
+    </div>
+
+    <div data-premium-panel="pdf">
+    <div class="aiassistant-config__card">
+        <h2 class="aiassistant-config__subtitle"><f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:inspect.title" /></h2>
         <p class="aiassistant-config__intro">
             <f:translate
                 key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:inspect.introduction"
@@ -426,4 +445,5 @@
             </div>
         </div>
     </f:if>
+    </div>
 </div>

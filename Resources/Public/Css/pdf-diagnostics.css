@@ -2,6 +2,10 @@
     margin-top: 20px;
 }
 
+[data-premium-panel][hidden] {
+    display: none;
+}
+
 .aiassistant-pdf-diagnostics__form label {
     display: block;
     margin-bottom: 8px;

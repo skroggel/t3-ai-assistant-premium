@@ -211,7 +211,7 @@ final class LicenseService implements LicenseCheckInterface
                     [
                         'valid' => false,
                         'lastCheck' => time(),
-                        'lastSuccess' => 0,
+                        'lastSuccess' => $lastSuccess,
                     ],
                     [],
                     self::CHECK_INTERVAL,
@@ -250,6 +250,49 @@ final class LicenseService implements LicenseCheckInterface
 
             return $this->runtimeValidity = $valid;
         }
+    }
+
+    /**
+     * Returns the current verification state and the last successful check.
+     *
+     * Calling this method uses the same throttled validation path as
+     * isValid(); it does not perform an additional remote request.
+     *
+     * @return array{valid: bool, status: string, lastSuccessfulCheck: int}
+     * @throws \TYPO3\CMS\Core\Cache\Exception\NoSuchCacheException
+     */
+    public function getVerificationState(): array
+    {
+        $valid = $this->isValid();
+        $licenseKey = $this->getLicenseKey();
+
+        if ($licenseKey === '') {
+            return [
+                'valid' => false,
+                'status' => 'missing',
+                'lastSuccessfulCheck' => 0,
+            ];
+        }
+
+        $cachedState = $this->cacheManager
+            ->getCache(self::CACHE_NAME)
+            ->get($this->getCacheIdentifier($licenseKey));
+        $lastSuccessfulCheck = is_array($cachedState)
+            ? (int)($cachedState['lastSuccess'] ?? 0)
+            : 0;
+        $lastCheck = is_array($cachedState)
+            ? (int)($cachedState['lastCheck'] ?? 0)
+            : 0;
+
+        $status = $valid
+            ? ($lastCheck > 0 && (time() - $lastCheck) >= self::CHECK_INTERVAL ? 'grace' : 'valid')
+            : 'invalid';
+
+        return [
+            'valid' => $valid,
+            'status' => $status,
+            'lastSuccessfulCheck' => $lastSuccessfulCheck,
+        ];
     }
 
     /**

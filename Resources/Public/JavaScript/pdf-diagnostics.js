@@ -6,6 +6,53 @@
         { selector: '[data-layout-region-id]', attribute: 'layoutRegionId' },
     ];
 
+    const activateModuleTab = (tabs, selected, focus = false) => {
+        const root = tabs.closest('.aiassistant-config');
+        if (!root) {
+            return;
+        }
+
+        tabs.querySelectorAll('[data-premium-tab]').forEach((tab) => {
+            const active = tab.dataset.premiumTab === selected;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            tab.tabIndex = active ? 0 : -1;
+        });
+        root.querySelectorAll('[data-premium-panel]').forEach((panel) => {
+            panel.hidden = panel.dataset.premiumPanel !== selected;
+        });
+        if (focus) {
+            tabs.querySelector(`[data-premium-tab="${selected}"]`)?.focus();
+        }
+    };
+
+    document.querySelectorAll('[data-premium-tabs]').forEach((tabs) => {
+        const available = [...tabs.querySelectorAll('[data-premium-tab]')];
+        const fallback = available[0]?.dataset.premiumTab || 'license';
+        activateModuleTab(tabs, tabs.dataset.defaultTab || fallback);
+
+        tabs.addEventListener('click', (event) => {
+            const tab = event.target.closest('[data-premium-tab]');
+            if (tab) {
+                activateModuleTab(tabs, tab.dataset.premiumTab, false);
+            }
+        });
+
+        tabs.addEventListener('keydown', (event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+                return;
+            }
+            event.preventDefault();
+            const currentIndex = available.indexOf(document.activeElement);
+            const nextIndex = event.key === 'Home'
+                ? 0
+                : event.key === 'End'
+                    ? available.length - 1
+                    : (currentIndex + (event.key === 'ArrowRight' ? 1 : -1) + available.length) % available.length;
+            activateModuleTab(tabs, available[nextIndex].dataset.premiumTab, true);
+        });
+    });
+
     const setActive = (target, binding, active) => {
         const page = target.closest('.aiassistant-pdf-diagnostics__page');
         const regionId = target.dataset[binding.attribute];

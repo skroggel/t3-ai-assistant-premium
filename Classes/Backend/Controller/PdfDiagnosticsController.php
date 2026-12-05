@@ -83,13 +83,14 @@ final readonly class PdfDiagnosticsController
         $formProtection = $this->formTokenService->createFormProtection($backendRequest);
         $result = null;
         $error = '';
+        $licenseState = $this->licenseService->getVerificationState();
         [$chunkingOptions, $selectedChunkingUid, $chunkingConfiguration] =
             $this->resolveChunkingConfiguration($backendRequest);
 
         if (strtoupper($backendRequest->getMethod()) === 'POST') {
             if (!$this->formTokenService->validate($backendRequest, $formProtection)) {
                 $error = $this->translate('error.invalidFormToken');
-            } elseif (!$this->licenseService->isValid()) {
+            } elseif (!$licenseState['valid']) {
                 $error = $this->translate('error.licenseRequired');
             } else {
                 try {
@@ -110,7 +111,15 @@ final readonly class PdfDiagnosticsController
         $moduleTemplate = $this->moduleTemplateFactory->create($backendRequest);
         $moduleTemplate->assignMultiple([
             'formToken' => $this->formTokenService->generate($formProtection),
-            'licenseValid' => $this->licenseService->isValid(),
+            'licenseValid' => $licenseState['valid'],
+            'licenseStatus' => $this->translate('license.status.' . $licenseState['status']),
+            'licenseStatusType' => match ($licenseState['status']) {
+                'valid' => 'ok',
+                'grace' => 'warn',
+                default => 'error',
+            },
+            'licenseLastSuccessfulCheck' => $licenseState['lastSuccessfulCheck'],
+            'activeTab' => $result !== null || $error !== '' ? 'pdf' : 'license',
             'diagnosticResult' => $result,
             'diagnosticError' => $error,
             'maximumUploadMegabytes' => (int)(self::MAX_UPLOAD_BYTES / 1024 / 1024),
@@ -119,7 +128,7 @@ final readonly class PdfDiagnosticsController
         ]);
 
         GeneralUtility::makeInstance(AssetCollector::class)
-            ->addStyleSheet('aiassistant-backend', 'EXT:ai_assistant/Resources/Public/Styles/Backend.css')
+            ->addStyleSheet('aiassistant-backend', 'EXT:ai_assistant/Resources/Public/Css/backend.css')
             ->addStyleSheet(
                 'aiassistant-premium-pdf-diagnostics',
                 'EXT:ai_assistant_premium/Resources/Public/Css/pdf-diagnostics.css',

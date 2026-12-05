@@ -1,8 +1,14 @@
 <nav
     class="aiassistant-config__tabs"
     aria-label="{f:translate(key: 'LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:navigation.ariaLabel')}"
+    data-premium-tabs
+    data-default-tab="{activeTab}"
+    role="tablist"
 >
-    <span class="aiassistant-config__tab is-active" aria-current="page">
+    <button class="aiassistant-config__tab" type="button" data-premium-tab="license" role="tab">
+        <f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:navigation.license" />
+    </button>
+    <button class="aiassistant-config__tab" type="button" data-premium-tab="pdf" role="tab">
         <f:translate key="LLL:EXT:ai_assistant_premium/Resources/Private/Language/locallang_pdf_diagnostics.xlf:navigation.pdfDiagnostics" />
-    </span>
+    </button>
 </nav>

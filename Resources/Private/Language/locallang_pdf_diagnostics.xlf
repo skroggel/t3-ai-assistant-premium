@@ -23,14 +23,47 @@
       <trans-unit id="navigation.pdfDiagnostics">
         <source>PDF diagnostics</source>
       </trans-unit>
+      <trans-unit id="navigation.license">
+        <source>License</source>
+      </trans-unit>
       <trans-unit id="inspect.title">
         <source>Inspect PDF</source>
+      </trans-unit>
+      <trans-unit id="inspect.kicker">
+        <source>PDF diagnostics</source>
       </trans-unit>
       <trans-unit id="inspect.introduction">
         <source>Maximum file size: %d MB. Embedded text is required; this tool does not perform OCR.</source>
       </trans-unit>
       <trans-unit id="inspect.licenseRequired">
         <source>A valid premium license is required.</source>
+      </trans-unit>
+      <trans-unit id="license.title">
+        <source>License verification</source>
+      </trans-unit>
+      <trans-unit id="license.description">
+        <source>Premium feature access is based on the latest cached license verification.</source>
+      </trans-unit>
+      <trans-unit id="license.status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="license.status.valid">
+        <source>Valid</source>
+      </trans-unit>
+      <trans-unit id="license.status.grace">
+        <source>Valid (grace period)</source>
+      </trans-unit>
+      <trans-unit id="license.status.invalid">
+        <source>Invalid</source>
+      </trans-unit>
+      <trans-unit id="license.status.missing">
+        <source>License key missing</source>
+      </trans-unit>
+      <trans-unit id="license.lastSuccessfulCheck">
+        <source>Last successful check</source>
+      </trans-unit>
+      <trans-unit id="license.notAvailable">
+        <source>Not available</source>
       </trans-unit>
       <trans-unit id="inspect.chunkConfiguration">
         <source>Qdrant chunk configuration</source>
